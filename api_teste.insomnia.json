@@ -1,0 +1,189 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-07T03:13:30.000Z",
+  "__export_source": "cursor-gpt",
+  "resources": [
+    {
+      "_id": "wrk_api_teste",
+      "_type": "workspace",
+      "name": "api_teste",
+      "description": "API: auth, products, stock movements, dashboard",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_api_teste_base",
+      "_type": "environment",
+      "parentId": "wrk_api_teste",
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "http://localhost:4000/api",
+        "token": "COLE_AQUI_O_SEU_JWT",
+        "email": "admin@exemplo.com",
+        "password": "123456"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_api_teste",
+      "name": "Auth",
+      "description": ""
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/register",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Admin\",\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
+      }
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login (retorna token JWT)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/login",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
+      }
+    },
+    {
+      "_id": "req_me",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Me",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/me",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ _.token }}" }]
+    },
+    {
+      "_id": "fld_health",
+      "_type": "request_group",
+      "parentId": "wrk_api_teste",
+      "name": "Health",
+      "description": ""
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "fld_health",
+      "name": "Health",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/health"
+    },
+    {
+      "_id": "fld_products",
+      "_type": "request_group",
+      "parentId": "wrk_api_teste",
+      "name": "Products",
+      "description": ""
+    },
+    {
+      "_id": "req_products_list",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "List products",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/products",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ _.token }}" }]
+    },
+    {
+      "_id": "req_products_create",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Create product",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/products",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Café\",\n  \"sku\": \"CAF-001\",\n  \"price\": 19.9,\n  \"quantity\": 10\n}"
+      }
+    },
+    {
+      "_id": "req_products_update",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Update product (troque :id)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/products/:id",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Café Premium\",\n  \"sku\": \"CAF-001\",\n  \"price\": 24.9\n}"
+      }
+    },
+    {
+      "_id": "req_products_delete",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Delete product (troque :id)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/products/:id",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ _.token }}" }]
+    },
+    {
+      "_id": "fld_stock",
+      "_type": "request_group",
+      "parentId": "wrk_api_teste",
+      "name": "Stock",
+      "description": ""
+    },
+    {
+      "_id": "req_movement",
+      "_type": "request",
+      "parentId": "fld_stock",
+      "name": "Create movement (entrada/saida)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/movements",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"productId\": 1,\n  \"type\": \"IN\",\n  \"quantity\": 3,\n  \"note\": \"Reposição\"\n}"
+      }
+    },
+    {
+      "_id": "req_dashboard",
+      "_type": "request",
+      "parentId": "fld_stock",
+      "name": "Dashboard summary",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/dashboard/summary",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ _.token }}" }]
+    },
+    {
+      "_id": "fld_swagger",
+      "_type": "request_group",
+      "parentId": "wrk_api_teste",
+      "name": "Swagger/OpenAPI",
+      "description": ""
+    },
+    {
+      "_id": "req_openapi",
+      "_type": "request",
+      "parentId": "fld_swagger",
+      "name": "OpenAPI JSON",
+      "method": "GET",
+      "url": "http://localhost:4000/api/openapi.json"
+    }
+  ]
+}
+
